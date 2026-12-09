@@ -38,8 +38,8 @@ Tú eliges cómo funciona la parte de IA, incluidas opciones **sin API y sin car
 Requisitos: [Node.js](https://nodejs.org) 18.17+ y [Ollama](https://ollama.com/download).
 
 ```bash
-git clone https://github.com/<tu-usuario>/webassist-ai.git
-cd webassist-ai
+git clone https://github.com/JohnnyTandazo/WebAssist-AI.git
+cd WebAssist-AI
 npm run setup     # instala dependencias y datos de OCR (~15 s, ~60 MB)
 npm run ollama    # inicia Ollama con ajustes para CPU (déjalo abierto)
 npm run pull      # descarga el modelo qwen2.5:3b (~1,9 GB, solo la primera vez)

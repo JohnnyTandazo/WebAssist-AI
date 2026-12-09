@@ -1,0 +1,22 @@
+{
+  "name": "webassist-ai-server",
+  "version": "2.0.0",
+  "description": "Servidor local de WebAssist AI (Ollama, OCR local, Gemini/OpenAI opcionales)",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node server.js",
+    "setup-ocr": "node scripts/setup-ocr.js",
+    "lint": "node scripts/lint.js",
+    "test": "node --test test/unit.test.js test/integration.test.js"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/spa": "^1.0.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "web-ext": "^8.3.0"
+  }
+}

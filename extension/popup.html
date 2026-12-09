@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>WebAssist AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="assets/icon.svg" alt="" width="28" height="28">
+    <h1>WebAssist AI</h1>
+    <span id="statusDot" class="dot" title="Estado del servidor"></span>
+    <span id="statusText" class="muted">comprobando...</span>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="analyze" class="active">Analizar</button>
+    <button data-tab="compare">Comparar</button>
+    <button data-tab="history">Historial</button>
+    <button data-tab="settings">Configuración</button>
+  </nav>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <main>
+    <!-- ANALIZAR -->
+    <section id="tab-analyze">
+      <div class="row">
+        <button id="btnExtract">Extraer texto</button>
+        <button id="btnCapture">Capturar pantalla</button>
+        <button id="btnOcr" title="Si no hay imagen, captura la pantalla y extrae su texto con OCR local">OCR</button>
+        <button id="btnUnlock" title="Quita bloqueos de selección y copia de esta página hasta recargarla">Permitir copiar</button>
+        <label class="file-btn">Imagen<input type="file" id="fileImage" accept="image/png,image/jpeg,image/webp" hidden></label>
+      </div>
+      <label for="pageText">Contexto <span id="textInfo" class="muted"></span></label>
+      <textarea id="pageText" rows="5" placeholder="Texto de la página (puedes editarlo o pegar el tuyo)"></textarea>
+      <div class="row"><button id="btnCopy" class="small">Copiar texto</button></div>
+      <div id="imageBox" hidden>
+        <img id="imagePreview" alt="Captura">
+        <div class="row">
+          <button id="btnCopyImage" class="small" title="Copia la imagen al portapapeles para pegarla (Ctrl+V) en ChatGPT, Gemini u otra app">Copiar imagen</button>
+          <button id="btnRemoveImage" class="small">Quitar imagen</button>
+        </div>
+      </div>
+      <div id="chat"></div>
+      <textarea id="question" rows="2" placeholder="Pregunta sobre la página (vacío = resumir)"></textarea>
+      <div class="row">
+        <button id="btnAnalyze" class="primary">Analizar</button>
+        <button id="btnCancel" hidden>Cancelar</button>
+        <button id="btnCopyPrompt" class="small" hidden>Copiar prompt</button>
+        <button id="btnNewChat" class="small">Nueva conversación</button>
+        <span id="meta" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- COMPARAR -->
+    <section id="tab-compare" hidden>
+      <p class="muted">Consulta Gemini y OpenAI con el mismo contexto de la pestaña Analizar. Requiere ambas claves y el consentimiento externo.</p>
+      <textarea id="compareQuestion" rows="2" placeholder="Pregunta (vacío = resumir)"></textarea>
+      <div class="row">
+        <button id="btnCompare" class="primary">Comparar</button>
+        <button id="btnCompareCancel" hidden>Cancelar</button>
+      </div>
+      <div class="cols">
+        <div><h3>Gemini</h3><pre id="cmpGemini" class="out"></pre></div>
+        <div><h3>OpenAI</h3><pre id="cmpOpenai" class="out"></pre></div>
+      </div>
+      <h3>Diferencias</h3>
+      <pre id="cmpSummary" class="out"></pre>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="tab-history" hidden>
+      <div class="row"><button id="btnClearHistory" class="danger small">Borrar todo el historial</button></div>
+      <ul id="historyList"></ul>
+    </section>
+
+    <!-- CONFIGURACION -->
+    <section id="tab-settings" hidden>
+      <h3>Pareo</h3>
+      <p class="muted">Introduce el código que muestra el servidor al iniciarse (<code>npm start</code>).</p>
+      <div class="row">
+        <input id="pairCode" type="text" maxlength="8" placeholder="CÓDIGO" autocomplete="off" spellcheck="false">
+        <button id="btnPair" class="primary">Emparejar</button>
+        <button id="btnUnpair" class="small">Desemparejar</button>
+      </div>
+      <span id="pairState" class="muted"></span>
+
+      <h3>Modelo</h3>
+      <label for="provider">Proveedor</label>
+      <select id="provider">
+        <option value="ollama">Ollama (local, gratis)</option>
+        <option value="gemini">Gemini (externo)</option>
+        <option value="openai">OpenAI (API externa)</option>
+        <option value="web-chatgpt">ChatGPT web (tu cuenta, sin API)</option>
+        <option value="web-gemini">Gemini web (tu cuenta, sin API)</option>
+      </select>
+      <p id="providerHint" class="muted"></p>
+      <div id="modelBox">
+        <label for="model">Modelo</label>
+        <div class="row">
+          <select id="model"></select>
+          <button id="btnModels" class="small">Actualizar</button>
+          <button id="btnUnload" class="small" title="Libera la memoria del modelo en Ollama">Liberar RAM</button>
+        </div>
+        <label for="maxTokens">Tokens máximos de salida</label>
+        <input id="maxTokens" type="number" min="16" max="8192" step="50">
+      </div>
+
+      <h3>Proveedores externos</h3>
+      <label class="check"><input type="checkbox" id="consent"> Autorizo enviar el contenido de la página a Gemini/OpenAI cuando los elija</label>
+      <div class="keyrow">
+        <label for="keyGemini">Clave Gemini <span id="keyGeminiState" class="muted"></span></label>
+        <div class="row"><input id="keyGemini" type="password" autocomplete="off" placeholder="API key">
+          <button data-key="gemini" class="saveKey small">Guardar</button><button data-key="gemini" class="delKey small">Quitar</button></div>
+      </div>
+      <div class="keyrow">
+        <label for="keyOpenai">Clave OpenAI <span id="keyOpenaiState" class="muted"></span></label>
+        <div class="row"><input id="keyOpenai" type="password" autocomplete="off" placeholder="API key">
+          <button data-key="openai" class="saveKey small">Guardar</button><button data-key="openai" class="delKey small">Quitar</button></div>
+      </div>
+      <p class="muted">Las claves se guardan solo en el servidor local; la extensión nunca las conserva.</p>
+
+      <h3>Datos</h3>
+      <button id="btnWipe" class="danger small">Borrar todos los datos de la extensión</button>
+    </section>
+  </main>
+
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/api.js"></script>
+  <script src="scripts/utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

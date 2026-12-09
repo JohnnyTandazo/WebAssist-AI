@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "WebAssist AI",
+  "version": "2.0.0",
+  "description": "Asistente de IA que analiza la pagina que estas viendo. IA local con Ollama; Gemini/OpenAI opcionales.",
+  "icons": { "48": "assets/icon.svg", "96": "assets/icon.svg" },
+  "action": {
+    "default_title": "WebAssist AI",
+    "default_popup": "popup.html",
+    "default_icon": "assets/icon.svg"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
+  "host_permissions": ["http://127.0.0.1:8787/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "webassist-ai@local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": ["websiteContent"]
+      }
+    }
+  }
+}

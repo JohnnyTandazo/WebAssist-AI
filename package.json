@@ -1,0 +1,19 @@
+{
+  "name": "webassist-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "WebAssist AI: asistente de IA para Firefox (Ollama local, OCR local, Gemini/OpenAI opcionales)",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "setup:dev": "node scripts/setup.js --dev",
+    "ollama": "node scripts/ollama.js serve",
+    "pull": "node scripts/ollama.js pull",
+    "start": "node scripts/start-server.js",
+    "test": "npm test --prefix server",
+    "lint": "npm run lint --prefix server",
+    "lint:ext": "node scripts/web-ext.js lint",
+    "package": "node scripts/web-ext.js build",
+    "build:chromium": "node scripts/build-chromium.js"
+  }
+}

@@ -63,6 +63,19 @@ No muevas ni borres `dist/chromium` mientras la uses. Tras cambiar el código vu
 
 Si solo quieres usar tu ChatGPT/Gemini en el navegador, no necesitas Node, Ollama ni pareo: carga la extensión y elige "ChatGPT web" o "Gemini web" en Configuración. Ver [COSTS.md](COSTS.md).
 
+## 3d. Firefox en Linux (AlmaLinux, RHEL, Fedora, Ubuntu)
+
+1. Comprueba la versión: `firefox --version`. Hace falta **115 o superior** (la 127+ para "Copiar imagen"; en versiones anteriores todo lo demás funciona).
+2. Carga la extensión: `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → `extension/manifest.json`.
+3. **El icono no aparece en la barra:** en Firefox queda dentro del botón de extensiones (el puzzle). Si ese botón no existe, la extensión no se cargó; revisa en `about:debugging` si hay un mensaje de error en rojo. Para fijarla: puzzle → engranaje junto a WebAssist AI → **Anclar a la barra de herramientas**.
+4. Los complementos temporales **se pierden al cerrar Firefox**. Para que sea permanente, en las versiones **ESR** (las de AlmaLinux/RHEL) haz esto:
+   1. `about:config` → busca `xpinstall.signatures.required` → ponlo en `false`.
+   2. En la carpeta del proyecto: `npm run setup:dev` y luego `npm run package` (genera `dist/webassist_ai-2.0.0.zip`).
+   3. Renombra el `.zip` a `.xpi`.
+   4. `about:addons` → engranaje → **Instalar complemento desde archivo** → elige el `.xpi`.
+
+   Ese ajuste solo se respeta en Firefox ESR, Developer Edition y Nightly; en el Firefox "release" normal no funciona y habría que firmar la extensión (ver más abajo).
+
 ## 4. Extensión permanente (Firefox)
 
 Firefox release exige complementos firmados.

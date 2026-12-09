@@ -58,8 +58,8 @@
       } else {
         await navigator.clipboard.writeText(prompt);
       }
-    } catch {
-      return notice('No se pudo copiar al portapapeles.', 'error');
+    } catch (e) {
+      return notice(`No se pudo copiar: ${errorText(e)}`, 'error');
     }
     $('btnCopyPrompt').hidden = !state.image;
     addMessage(
@@ -85,8 +85,8 @@
     try {
       await utils.copyImage(state.image);
       notice('Imagen copiada. Pégala con Ctrl+V donde quieras.', 'ok');
-    } catch {
-      notice('No se pudo copiar la imagen al portapapeles.', 'error');
+    } catch (e) {
+      notice(`No se pudo copiar la imagen: ${errorText(e)}`, 'error');
     }
   }
 

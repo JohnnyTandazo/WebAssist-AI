@@ -64,7 +64,7 @@ npm run build:chromium
 
 Abre `opera://extensions` (o `chrome://extensions`), activa **Modo desarrollador**, pulsa **Cargar descomprimida** y elige `dist/chromium`.
 
-**Firefox 128+:** abre `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → elige `extension/manifest.json`. Los complementos temporales desaparecen al reiniciar; para uso permanente hay que firmar el paquete (`npm run setup:dev && npm run package`, y subirlo a addons.mozilla.org como no listado).
+**Firefox 115+ (incluido ESR en AlmaLinux/RHEL):** el icono queda bajo el botón de extensiones (el puzzle); ánclalo desde ahí. "Copiar imagen" necesita Firefox 127+. Abre `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → elige `extension/manifest.json`. Los complementos temporales desaparecen al reiniciar. Para uso permanente en Firefox **ESR** (el de AlmaLinux/RHEL): pon `xpinstall.signatures.required` en `false` en `about:config`, ejecuta `npm run setup:dev && npm run package`, renombra el `.zip` generado a `.xpi` y usa *Instalar complemento desde archivo* en `about:addons`. En el Firefox normal hay que firmar el paquete (súbelo a addons.mozilla.org como no listado). Detalles: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Comandos
 

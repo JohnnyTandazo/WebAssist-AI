@@ -64,7 +64,7 @@ npm run build:chromium
 
 Open `opera://extensions` (or `chrome://extensions`), enable **Developer mode**, click **Load unpacked**, and select `dist/chromium`.
 
-**Firefox 128+:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `extension/manifest.json`. Temporary add-ons disappear on restart; for a permanent install the package must be signed (`npm run setup:dev && npm run package`, then submit to addons.mozilla.org as unlisted).
+**Firefox 115+ (incl. ESR on AlmaLinux/RHEL):** the icon lives under the puzzle (Extensions) button; pin it from there. "Copy image" needs Firefox 127+. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `extension/manifest.json`. Temporary add-ons disappear on restart. For a permanent install on Firefox **ESR** (the one in AlmaLinux/RHEL): set `xpinstall.signatures.required` to `false` in `about:config`, run `npm run setup:dev && npm run package`, rename the generated `.zip` to `.xpi` and use *Install Add-on From File* in `about:addons`. On regular Firefox the package must be signed (submit it to addons.mozilla.org as unlisted). Details: [docs/INSTALL.md](docs/INSTALL.md) (Spanish).
 
 ## Commands
 

@@ -14,5 +14,7 @@
 | Error 413 | Imagen/texto demasiado grandes; sube `MAX_IMAGE_MB`/`MAX_TEXT_CHARS` o reduce el contenido. |
 | 504 timeout | Sube `AI_TIMEOUT_MS` o usa un modelo más rápido. |
 | 403 consent_required | Activa el consentimiento externo en Configuración. |
+| No aparece el icono / "no sale la extensión" en Firefox | Mira en `about:debugging#/runtime/this-firefox` si hay un error al cargarla (p. ej. versión mínima). Necesitas Firefox 115+. En Firefox la extensión vive en el botón de extensiones (puzzle); ánclala desde allí. Si Firefox se reinició, hay que volver a cargarla (es temporal): ver INSTALL.md, sección 3d. |
+| "No se pudo copiar la imagen: ... Firefox 127" | Tu Firefox es anterior a la 127 y no permite copiar imágenes al portapapeles. Actualiza o usa el texto. |
 | El complemento desaparece | Es temporal; ver INSTALL.md para instalación permanente. |
 | `npm run ollama` dice que no encuentra Ollama | Instálalo o añádelo al PATH. Reabre la terminal tras instalar. |

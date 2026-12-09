@@ -60,14 +60,17 @@
   /** Quita bloqueos de seleccion/copia de la pestana activa (hasta recargar). */
   async function unlockCopy() {
     const tabId = await activeTabId();
+    const target = { tabId, allFrames: true };
+    const files = ['scripts/unlock.js'];
     try {
-      await ext.scripting.executeScript({
-        target: { tabId, allFrames: true },
-        files: ['scripts/unlock.js'],
-        world: 'MAIN'
-      });
+      await ext.scripting.executeScript({ target, files, world: 'MAIN' });
     } catch {
-      throw new Error('No se pudo actuar sobre esta pagina (las paginas internas del navegador estan bloqueadas).');
+      // Firefox < 128 no admite world: MAIN; unlock.js tiene un modo para el mundo aislado.
+      try {
+        await ext.scripting.executeScript({ target, files });
+      } catch {
+        throw new Error('No se pudo actuar sobre esta pagina (las paginas internas del navegador estan bloqueadas).');
+      }
     }
   }
 
@@ -110,6 +113,9 @@
 
   /** Copia una imagen al portapapeles como PNG (para pegarla en ChatGPT/Gemini con Ctrl+V). */
   async function copyImage(dataUrl) {
+    if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+      throw new Error('Este navegador no permite copiar imagenes (en Firefox hace falta la version 127 o superior).');
+    }
     const img = await loadImage(dataUrl);
     const canvas = document.createElement('canvas');
     canvas.width = img.width;
